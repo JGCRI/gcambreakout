@@ -26,6 +26,7 @@ rename **Unreleased** to the version and date and start a new empty **Unreleased
 
 ### Fixed
 
+- README install instructions used curly quotes that fail when pasted into R; README now states R >= 4.4.0 and links the changelog.
 - CI workflows pinned R 3.6 and ignored the build matrix.
 - Missing `@param industry_shares` and wrong `gcam_version` default (6.0 vs 7.0) in docs.
 - `R CMD check` notes: undefined `na.omit` (now imported from `stats`) and global variables.
