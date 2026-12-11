@@ -1,9 +1,23 @@
 # restore.R
-#' Function to breakout region in gcamdata
-#' @param gcamdataFolder Default = NULL. Full path to gcamdata folder.
+#' Restore original gcamdata files
+#'
+#' Reverts the changes made by [breakout_regions()] and [breakout_subregions()]
+#' by restoring the `*_Original.csv` backups (and original chunk modules) in a
+#' local `gcamdata` folder, then removes the backups. Re-run `driver()` in
+#' `gcamdata` afterwards.
+#'
+#' @param gcamdataFolder Character. Full path to the `gcamdata` folder that was
+#'   previously modified by a breakout. Required.
+#' @return Called for its side effects; returns the last printed message
+#'   invisibly.
+#' @seealso [breakout_regions()], [breakout_subregions()]
+#' @examples
+#' \dontrun{
+#' library(gcambreakout)
+#' restore(gcamdataFolder = "path/to/gcamdata")
+#' }
 #' @importFrom magrittr %>%
 #' @export
-#'
 
 restore <- function(gcamdataFolder = NULL) {
 

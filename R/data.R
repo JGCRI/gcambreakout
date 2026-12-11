@@ -891,3 +891,85 @@
 #' }
 "template_zchunk_Xbatch_water_demand_industry_xml_APPEND_gcam6p0"
 
+
+#-----------------
+# GCAM v 7.0
+#-----------------
+
+#' Template for zaglu_L124.LC_R_UnMgd_Yh_GLU_breakout_gcamv7p0
+#'
+#' @source created by ZK
+#' @format R script
+#' @examples
+#' \dontrun{
+#'  library(gcambreakout);
+#'  gcambreakout::template_zaglu_L124.LC_R_UnMgd_Yh_GLU_breakout_gcamv7p0
+#' }
+"template_zaglu_L124.LC_R_UnMgd_Yh_GLU_breakout_gcamv7p0"
+
+#' Template for zaglu_L125.LC_tot_breakout_gcamv7p0
+#'
+#' @source created by ZK
+#' @format R script
+#' @examples
+#' \dontrun{
+#'  library(gcambreakout);
+#'  gcambreakout::template_zaglu_L125.LC_tot_breakout_gcamv7p0
+#' }
+"template_zaglu_L125.LC_tot_breakout_gcamv7p0"
+
+#' Template for zaglu_L2231.land_input_3_irr_breakout_gcamv7p0
+#'
+#' @source created by ZK
+#' @format R script
+#' @examples
+#' \dontrun{
+#'  library(gcambreakout);
+#'  gcambreakout::template_zaglu_L2231.land_input_3_irr_breakout_gcamv7p0
+#' }
+"template_zaglu_L2231.land_input_3_irr_breakout_gcamv7p0"
+
+#' Template for zsocio_L2323.iron_steel_Inc_Elas_scenarios_gcamv7p0
+#'
+#' @source created by ZK
+#' @format R script
+#' @examples
+#' \dontrun{
+#'  library(gcambreakout);
+#'  gcambreakout::template_zsocio_L2323.iron_steel_Inc_Elas_scenarios_gcamv7p0
+#' }
+"template_zsocio_L2323.iron_steel_Inc_Elas_scenarios_gcamv7p0"
+
+#' Template for zsocio_L2326.aluminum_Inc_Elas_scenarios_gcamv7p0
+#'
+#' @source created by ZK
+#' @format R script
+#' @examples
+#' \dontrun{
+#'  library(gcambreakout);
+#'  gcambreakout::template_zsocio_L2326.aluminum_Inc_Elas_scenarios_gcamv7p0
+#' }
+"template_zsocio_L2326.aluminum_Inc_Elas_scenarios_gcamv7p0"
+
+#-------------------
+# Mapping files
+#-------------------
+
+#' Mapping of modules in the gcamdata system which give errors for certain
+#' subregions (cities) breakouts.
+#'
+#' @source created by ZK
+#' @format A tibble with one row per gcamdata module and columns:
+#' \describe{
+#'   \item{module}{File name of the gcamdata module.}
+#'   \item{gcam_version}{GCAM version the module applies to.}
+#'   \item{folder}{Folder of the gcamdata package holding the module.}
+#'   \item{extension}{File extension of the module.}
+#'   \item{error}{Description of the error raised for the module.}
+#' }
+#' @examples
+#' \dontrun{
+#'  library(gcambreakout);
+#'  gcambreakout::mapping_modules_subregions
+#' }
+"mapping_modules_subregions"

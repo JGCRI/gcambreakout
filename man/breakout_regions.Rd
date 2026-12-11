@@ -2,7 +2,7 @@
 % Please edit documentation in R/breakout_regions.R
 \name{breakout_regions}
 \alias{breakout_regions}
-\title{Function to breakout region in gcamdata}
+\title{Break out new regions in gcamdata}
 \usage{
 breakout_regions(
   gcamdataFolder = NULL,
@@ -12,19 +12,44 @@ breakout_regions(
 )
 }
 \arguments{
-\item{gcamdataFolder}{Default = NULL. Full path to gcamdata folder.}
+\item{gcamdataFolder}{Character. Full path to the \code{gcamdata} folder
+(the folder containing \code{inst/extdata}). Required.}
 
-\item{regionsNew}{Default = NULL. Name of New Region or regions to breakout.
-Can be a vector or list. (e.g. regionsNew = "New Region" OR regionsNew = c("New Region 1","New Region 2"))}
+\item{regionsNew}{Character vector. Name(s) of the new region(s) to break
+out, e.g. \code{"New Region"} or \code{c("New Region 1", "New Region 2")}. Required.}
 
-\item{countriesNew}{Default = NULL. Name of countries in new region.
-A vector if only one region or a list with countries for each regionsNew.
-(e.g. c("New Region Country 1, "New Region Country 2) corresponding to a single regionsNew = "New Region" OR
-countriesNew = list(c("New Region 1 Country 1", "New Region 1 Country 2"), c("New Region 2 Country 1", "New Region 2 Country 2"))
-corresponding to regionsNew = c("New Region 1", "New Region 2")))}
+\item{countriesNew}{Countries that make up the new region(s). A character
+vector when a single region is broken out
+(e.g. \code{c("Country 1", "Country 2")}), or a list of character vectors, one
+element per entry of \code{regionsNew}
+(e.g. \code{list(c("R1 Country 1", "R1 Country 2"), c("R2 Country 1", "R2 Country 2"))}).
+Required.}
 
-\item{gcam_version}{Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple}
+\item{gcam_version}{Character. Version of GCAM the changes are applied to:
+one of \code{"5.4"}, \code{"6.0"} or \code{"7.0"}. Default = \code{"7.0"}. Unsupported values
+trigger a warning.}
+}
+\value{
+Called for its side effects (files in \code{gcamdataFolder} are modified);
+returns \code{NULL} invisibly.
 }
 \description{
-Function to breakout region in gcamdata
+Modifies the input files and replaces the chunk modules of a local \code{gcamdata}
+folder so that one or more new GCAM regions are created from existing
+countries. After running, re-install \code{gcamdata} and re-run \code{driver()}.
+Use \code{\link[=restore]{restore()}} to undo the changes.
+}
+\examples{
+\dontrun{
+library(gcambreakout)
+breakout_regions(
+  gcamdataFolder = "path/to/gcamdata",
+  regionsNew = "Thailand Laos",
+  countriesNew = c("Thailand", "Lao Peoples Democratic Republic"),
+  gcam_version = "7.0"
+)
+}
+}
+\seealso{
+\code{\link[=breakout_subregions]{breakout_subregions()}}, \code{\link[=restore]{restore()}}
 }

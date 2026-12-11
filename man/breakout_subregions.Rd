@@ -2,7 +2,7 @@
 % Please edit documentation in R/breakout_subregions.R
 \name{breakout_subregions}
 \alias{breakout_subregions}
-\title{Function to breakout subregion in gcamdata}
+\title{Break out subregions of a GCAM region in gcamdata}
 \usage{
 breakout_subregions(
   gcamdataFolder = NULL,
@@ -14,16 +14,52 @@ breakout_subregions(
 )
 }
 \arguments{
-\item{gcamdataFolder}{Default = NULL. Full path to gcamdata folder.}
+\item{gcamdataFolder}{Character. Full path to the \code{gcamdata} folder
+(the folder containing \code{inst/extdata}). Required.}
 
-\item{region}{Default = NULL. Name of The region from which to break out the subregion.}
+\item{region}{Character. Name of the existing GCAM region to break subregions
+out of. Must be in \code{GCAM_region_names.csv}. Required.}
 
-\item{pop_projection}{Default = NULL. Projection of population (millions) for subregions and rest of region.}
+\item{pop_projection}{Population projection (millions) for the subregions and
+for the rest of the region (\code{"Rest of <region>"}): a path to a \code{.csv} file
+or a data frame formatted like \link{template_pop_projection}. Required.}
 
-\item{pcgdp_projection}{Default = NULL. Projection of per capita gdp (thous 2005 USD per capita) for subregions and rest of region.}
+\item{pcgdp_projection}{Per capita GDP projection (thousand 2005 USD per
+capita) for the subregions and the rest of the region: a path to a \code{.csv}
+file or a data frame formatted like \link{template_pcgdp_projection}. Required.}
 
-\item{gcam_version}{Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple}
+\item{industry_shares}{Industry shares (percent) for the subregions and the
+rest of the region: a path to a \code{.csv} file or a data frame formatted like
+\link{template_industry_shares}. Required.}
+
+\item{gcam_version}{Character. Version of GCAM the changes are applied to:
+\code{"5.4"} or \code{"6.0"}. Default = \code{"6.0"}.}
+}
+\value{
+Called for its side effects (files in \code{gcamdataFolder} are modified);
+returns \code{NULL} invisibly.
 }
 \description{
-Function to breakout subregion in gcamdata
+Splits an existing GCAM region (e.g. a country) into subregions (e.g. cities
+or provinces) in a local \code{gcamdata} folder, using user-supplied population,
+per capita GDP and industry share projections. Template inputs are provided
+as \link{template_pop_projection}, \link{template_pcgdp_projection} and
+\link{template_industry_shares}. After running, re-install \code{gcamdata}, re-run
+\code{driver()} and add the generated xml files to your GCAM configuration.
+}
+\examples{
+\dontrun{
+library(gcambreakout)
+breakout_subregions(
+  gcamdataFolder = "path/to/gcamdata",
+  region = "Thailand",
+  pop_projection = gcambreakout::template_pop_projection,
+  pcgdp_projection = gcambreakout::template_pcgdp_projection,
+  industry_shares = gcambreakout::template_industry_shares,
+  gcam_version = "6.0"
+)
+}
+}
+\seealso{
+\code{\link[=breakout_regions]{breakout_regions()}}, \code{\link[=restore]{restore()}}
 }

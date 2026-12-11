@@ -20,10 +20,15 @@ rename **Unreleased** to the version and date and start a new empty **Unreleased
 - `DESCRIPTION`: descriptive title/description, `URL`, markdown roxygen, testthat 3e,
   `kableExtra` and `pander` moved to `Suggests` (vignette-only), `VignetteBuilder: knitr`.
 - Regenerated documentation with roxygen2 7.3.3.
+- Complete roxygen2 documentation (title, description, `@param`, `@return`, `@examples`, `@seealso`)
+  for `breakout_regions()`, `breakout_subregions()` and `restore()`; package help now uses `"_PACKAGE"`.
+- Documented previously undocumented datasets: `mapping_modules_subregions` and five gcam 7.0 templates.
 
 ### Fixed
 
 - CI workflows pinned R 3.6 and ignored the build matrix.
+- Missing `@param industry_shares` and wrong `gcam_version` default (6.0 vs 7.0) in docs.
+- `R CMD check` notes: undefined `na.omit` (now imported from `stats`) and global variables.
 
 ### Removed
 
