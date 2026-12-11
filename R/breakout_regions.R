@@ -1,18 +1,39 @@
 # breakout_regions.R
-#' Function to breakout region in gcamdata
-#' @param gcamdataFolder Default = NULL. Full path to gcamdata folder.
-#' @param regionsNew Default = NULL. Name of New Region or regions to breakout.
-#' Can be a vector or list. (e.g. regionsNew = "New Region" OR regionsNew = c("New Region 1","New Region 2"))
-#' @param countriesNew Default = NULL. Name of countries in new region.
-#' A vector if only one region or a list with countries for each regionsNew.
-#' (e.g. c("New Region Country 1, "New Region Country 2) corresponding to a single regionsNew = "New Region" OR
-#'  countriesNew = list(c("New Region 1 Country 1", "New Region 1 Country 2"), c("New Region 2 Country 1", "New Region 2 Country 2"))
-#'  corresponding to regionsNew = c("New Region 1", "New Region 2")))
-#' @param gcam_version Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple
-#' @importFrom magrittr %>%
-#' @importFrom data.table :=
-#' @export
+#' Break out new regions in gcamdata
 #'
+#' Modifies the input files and replaces the chunk modules of a local `gcamdata`
+#' folder so that one or more new GCAM regions are created from existing
+#' countries. After running, re-install `gcamdata` and re-run `driver()`.
+#' Use [restore()] to undo the changes.
+#'
+#' @param gcamdataFolder Character. Full path to the `gcamdata` folder
+#'   (the folder containing `inst/extdata`). Required.
+#' @param regionsNew Character vector. Name(s) of the new region(s) to break
+#'   out, e.g. `"New Region"` or `c("New Region 1", "New Region 2")`. Required.
+#' @param countriesNew Countries that make up the new region(s). A character
+#'   vector when a single region is broken out
+#'   (e.g. `c("Country 1", "Country 2")`), or a list of character vectors, one
+#'   element per entry of `regionsNew`
+#'   (e.g. `list(c("R1 Country 1", "R1 Country 2"), c("R2 Country 1", "R2 Country 2"))`).
+#'   Required.
+#' @param gcam_version Character. Version of GCAM the changes are applied to:
+#'   one of `"5.4"`, `"6.0"` or `"7.0"`. Default = `"7.0"`. Unsupported values
+#'   trigger a warning.
+#' @return Called for its side effects (files in `gcamdataFolder` are modified);
+#'   returns `NULL` invisibly.
+#' @seealso [breakout_subregions()], [restore()]
+#' @examples
+#' \dontrun{
+#' library(gcambreakout)
+#' breakout_regions(
+#'   gcamdataFolder = "path/to/gcamdata",
+#'   regionsNew = "Thailand Laos",
+#'   countriesNew = c("Thailand", "Lao Peoples Democratic Republic"),
+#'   gcam_version = "7.0"
+#' )
+#' }
+#' @importFrom magrittr %>%
+#' @export
 
 breakout_regions <- function(gcamdataFolder = NULL,
                      regionsNew = NULL,

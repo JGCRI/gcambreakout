@@ -1,5 +1,5 @@
 Package: gcambreakout
-Title: gcambreakout
+Title: Break Out Regions and Subregions in the GCAM Data System
 Version: 0.1.0
 Authors@R: c(person("Zarrar", "Khan", email = "zarrar.khan@pnnl.gov", role = c("aut", "cre"),
 		   comment = c(ORCID ="0000-0002-8147-8553")),
@@ -8,31 +8,32 @@ Authors@R: c(person("Zarrar", "Khan", email = "zarrar.khan@pnnl.gov", role = c("
 		   person("Silvia", "Regina Santos da Silva", role = c("aut"), comment = c(ORCID="0000-0002-6493-1475")),
 		   person("Page", "Kyle", role = c("aut"), comment = c(ORCID="0000-0002-1257-8358")),
 		   person("Chris", "Vernon", role = c("aut"), comment = c(ORCID="0000-0002-3406-6214")))
-Description: R package to breakout a region in gcamdata.
-URL: https://github.com/JGCRI/gcambreakout
+Description: Breaks out new regions and subregions in the 'gcamdata' input
+    system of the Global Change Analysis Model (GCAM), and restores the
+    original 'gcamdata' files. Supports GCAM versions 5.4, 6.0 and 7.0.
+URL: https://github.com/JGCRI/gcambreakout, https://jgcri.github.io/gcambreakout/
 BugReports: https://github.com/JGCRI/gcambreakout/issues
-License: MIT + file LICENSE
+License: BSD_2_clause + file LICENSE
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.2.3
-Imports: 
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
+Depends:
+    R (>= 4.4.0)
+Imports:
     dplyr,
     magrittr,
-    data.table,
-    utils,
-    tibble,
-    stringr,
     readr,
-	rlang,
-	kableExtra
-VignetteBuilder: 
+    rlang,
+    stats,
+    stringr,
+    tibble,
+    utils
+Suggests:
+    kableExtra,
     knitr,
-	kableExtra,
-    pander
-Depends: 
-    R (>= 3.5)
-Suggests: 
-    testthat,
+    pander,
     rmarkdown,
-    knitr,
-	pander
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr

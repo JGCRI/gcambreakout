@@ -36,15 +36,21 @@ Khan, Z., Yarlagadda, B., Narayan, K., Santos da Silva, S.R., Kyle, P., Vernon, 
 <!-- ------------------------>
 
 1. Download and install:
-    - R (https://www.r-project.org/)
+    - R >= 4.4.0 (https://www.r-project.org/)
     - R studio (https://www.rstudio.com/)  
     
     
 2. Open R studio:
 
 ```r
-install.packages(“devtools”)
-devtools::install_github(“JGCRI/gcambreakout”)
+install.packages("devtools")
+devtools::install_github("JGCRI/gcambreakout")
 ```
 
+<!-- ------------------------>
+<!-- ------------------------>
+# <a name="Changelog"></a>Changelog
+<!-- ------------------------>
+<!-- ------------------------>
 
+See [CHANGELOG.md](CHANGELOG.md) for release notes.

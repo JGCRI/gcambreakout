@@ -1,14 +1,45 @@
 # breakout_subregions.R
-#' Function to breakout subregion in gcamdata
-#' @param gcamdataFolder Default = NULL. Full path to gcamdata folder.
-#' @param region Default = NULL. Name of The region from which to break out the subregion.
-#' @param pop_projection Default = NULL. Projection of population (millions) for subregions and rest of region.
-#' @param pcgdp_projection Default = NULL. Projection of per capita gdp (thous 2005 USD per capita) for subregions and rest of region.
-#' @param gcam_version Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple
-#' @importFrom magrittr %>%
-#' @importFrom data.table :=
-#' @export
+#' Break out subregions of a GCAM region in gcamdata
 #'
+#' Splits an existing GCAM region (e.g. a country) into subregions (e.g. cities
+#' or provinces) in a local `gcamdata` folder, using user-supplied population,
+#' per capita GDP and industry share projections. Template inputs are provided
+#' as [template_pop_projection], [template_pcgdp_projection] and
+#' [template_industry_shares]. After running, re-install `gcamdata`, re-run
+#' `driver()` and add the generated xml files to your GCAM configuration.
+#'
+#' @param gcamdataFolder Character. Full path to the `gcamdata` folder
+#'   (the folder containing `inst/extdata`). Required.
+#' @param region Character. Name of the existing GCAM region to break subregions
+#'   out of. Must be in `GCAM_region_names.csv`. Required.
+#' @param pop_projection Population projection (millions) for the subregions and
+#'   for the rest of the region (`"Rest of <region>"`): a path to a `.csv` file
+#'   or a data frame formatted like [template_pop_projection]. Required.
+#' @param pcgdp_projection Per capita GDP projection (thousand 2005 USD per
+#'   capita) for the subregions and the rest of the region: a path to a `.csv`
+#'   file or a data frame formatted like [template_pcgdp_projection]. Required.
+#' @param industry_shares Industry shares (percent) for the subregions and the
+#'   rest of the region: a path to a `.csv` file or a data frame formatted like
+#'   [template_industry_shares]. Required.
+#' @param gcam_version Character. Version of GCAM the changes are applied to:
+#'   `"5.4"` or `"6.0"`. Default = `"6.0"`.
+#' @return Called for its side effects (files in `gcamdataFolder` are modified);
+#'   returns `NULL` invisibly.
+#' @seealso [breakout_regions()], [restore()]
+#' @examples
+#' \dontrun{
+#' library(gcambreakout)
+#' breakout_subregions(
+#'   gcamdataFolder = "path/to/gcamdata",
+#'   region = "Thailand",
+#'   pop_projection = gcambreakout::template_pop_projection,
+#'   pcgdp_projection = gcambreakout::template_pcgdp_projection,
+#'   industry_shares = gcambreakout::template_industry_shares,
+#'   gcam_version = "6.0"
+#' )
+#' }
+#' @importFrom magrittr %>%
+#' @export
 
 breakout_subregions <- function(gcamdataFolder = NULL,
                          region = NULL,

@@ -2,13 +2,30 @@
 % Please edit documentation in R/restore.R
 \name{restore}
 \alias{restore}
-\title{Function to breakout region in gcamdata}
+\title{Restore original gcamdata files}
 \usage{
 restore(gcamdataFolder = NULL)
 }
 \arguments{
-\item{gcamdataFolder}{Default = NULL. Full path to gcamdata folder.}
+\item{gcamdataFolder}{Character. Full path to the \code{gcamdata} folder that was
+previously modified by a breakout. Required.}
+}
+\value{
+Called for its side effects; returns the last printed message
+invisibly.
 }
 \description{
-Function to breakout region in gcamdata
+Reverts the changes made by \code{\link[=breakout_regions]{breakout_regions()}} and \code{\link[=breakout_subregions]{breakout_subregions()}}
+by restoring the \verb{*_Original.csv} backups (and original chunk modules) in a
+local \code{gcamdata} folder, then removes the backups. Re-run \code{driver()} in
+\code{gcamdata} afterwards.
+}
+\examples{
+\dontrun{
+library(gcambreakout)
+restore(gcamdataFolder = "path/to/gcamdata")
+}
+}
+\seealso{
+\code{\link[=breakout_regions]{breakout_regions()}}, \code{\link[=breakout_subregions]{breakout_subregions()}}
 }

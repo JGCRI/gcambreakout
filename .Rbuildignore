@@ -9,3 +9,7 @@
 ^\.github$
 ^_config.yml$
 ^codecov\.yml$
+^CHANGELOG\.md$
+^CLAUDE\.md$
+^\.claude$
+^LICENSE\.md$
