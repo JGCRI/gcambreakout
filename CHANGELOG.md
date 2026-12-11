@@ -16,11 +16,18 @@ rename **Unreleased** to the version and date and start a new empty **Unreleased
 
 ### Changed
 
-- Minimum supported R version is now 4.4.0.
+- Minimum supported R version is now 4.4.0 (`Depends: R (>= 4.4.0)`); CI now checks R 4.4.0 and the current release.
+- `DESCRIPTION`: descriptive title/description, `URL`, markdown roxygen, testthat 3e,
+  `kableExtra` and `pander` moved to `Suggests` (vignette-only), `VignetteBuilder: knitr`.
+- Regenerated documentation with roxygen2 7.3.3.
 
 ### Fixed
 
+- CI workflows pinned R 3.6 and ignored the build matrix.
+
 ### Removed
+
+- Unused `data.table` dependency.
 
 ## [0.1.0]
 

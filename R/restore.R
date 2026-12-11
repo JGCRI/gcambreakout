@@ -2,7 +2,6 @@
 #' Function to breakout region in gcamdata
 #' @param gcamdataFolder Default = NULL. Full path to gcamdata folder.
 #' @importFrom magrittr %>%
-#' @importFrom data.table :=
 #' @export
 #'
 

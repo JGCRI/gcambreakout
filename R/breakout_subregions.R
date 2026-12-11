@@ -6,7 +6,6 @@
 #' @param pcgdp_projection Default = NULL. Projection of per capita gdp (thous 2005 USD per capita) for subregions and rest of region.
 #' @param gcam_version Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple
 #' @importFrom magrittr %>%
-#' @importFrom data.table :=
 #' @export
 #'
 

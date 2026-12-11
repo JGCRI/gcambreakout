@@ -3,5 +3,4 @@
 export(breakout_regions)
 export(breakout_subregions)
 export(restore)
-importFrom(data.table,":=")
 importFrom(magrittr,"%>%")

@@ -10,7 +10,6 @@
 #'  corresponding to regionsNew = c("New Region 1", "New Region 2")))
 #' @param gcam_version Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple
 #' @importFrom magrittr %>%
-#' @importFrom data.table :=
 #' @export
 #'
 

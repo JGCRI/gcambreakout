@@ -20,8 +20,8 @@ Can be a vector or list. (e.g. regionsNew = "New Region" OR regionsNew = c("New 
 \item{countriesNew}{Default = NULL. Name of countries in new region.
 A vector if only one region or a list with countries for each regionsNew.
 (e.g. c("New Region Country 1, "New Region Country 2) corresponding to a single regionsNew = "New Region" OR
- countriesNew = list(c("New Region 1 Country 1", "New Region 1 Country 2"), c("New Region 2 Country 1", "New Region 2 Country 2"))
- corresponding to regionsNew = c("New Region 1", "New Region 2")))}
+countriesNew = list(c("New Region 1 Country 1", "New Region 1 Country 2"), c("New Region 2 Country 1", "New Region 2 Country 2"))
+corresponding to regionsNew = c("New Region 1", "New Region 2")))}
 
 \item{gcam_version}{Default = 6.0. Which version of GCAM are the changes being applied to. Default may work on multiple}
 }

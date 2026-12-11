@@ -2,10 +2,33 @@
 % Please edit documentation in R/gcambreakout.R
 \docType{package}
 \name{gcambreakout}
+\alias{gcambreakout-package}
 \alias{gcambreakout}
 \title{gcambreakout}
 \description{
 \itemize{
 \item Github: https://github.com/JGCRI/gcambreakout
 \item Webpage: https://jgcri.github.io/gcambreakout/}
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/JGCRI/gcambreakout}
+  \item \url{https://jgcri.github.io/gcambreakout/}
+  \item Report bugs at \url{https://github.com/JGCRI/gcambreakout/issues}
+}
+
+}
+\author{
+\strong{Maintainer}: Zarrar Khan \email{zarrar.khan@pnnl.gov} (\href{https://orcid.org/0000-0002-8147-8553}{ORCID})
+
+Authors:
+\itemize{
+  \item Brinda Yarlagadda (\href{https://orcid.org/0000-0003-2944-3449}{ORCID})
+  \item Kanishka Narayan (\href{https://orcid.org/0000-0001-8483-6216}{ORCID})
+  \item Silvia Regina Santos da Silva (\href{https://orcid.org/0000-0002-6493-1475}{ORCID})
+  \item Page Kyle (\href{https://orcid.org/0000-0002-1257-8358}{ORCID})
+  \item Chris Vernon (\href{https://orcid.org/0000-0002-3406-6214}{ORCID})
+}
+
 }
