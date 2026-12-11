@@ -26,6 +26,7 @@ rename **Unreleased** to the version and date and start a new empty **Unreleased
 
 ### Fixed
 
+- License is now declared as BSD-2-Clause in `DESCRIPTION` (matching the license text, previously mislabeled MIT); `LICENSE` is the CRAN-style stub and the full text lives in `LICENSE.md`.
 - README install instructions used curly quotes that fail when pasted into R; README now states R >= 4.4.0 and links the changelog.
 - CI workflows pinned R 3.6 and ignored the build matrix.
 - Missing `@param industry_shares` and wrong `gcam_version` default (6.0 vs 7.0) in docs.
