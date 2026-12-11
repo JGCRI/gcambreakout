@@ -18,8 +18,8 @@ navbar:
       text: "Reference"
       href: reference/index.html
     - icon: fa-newspaper-o
-      text: "News"
-      href: news/index.html
+      text: "Changelog"
+      href: https://github.com/JGCRI/gcambreakout/blob/main/CHANGELOG.md
 
 toc:
   depth: 4
